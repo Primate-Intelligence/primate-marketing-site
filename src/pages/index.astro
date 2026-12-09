@@ -48,16 +48,25 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
           <span class="brand-intelligence">Intelligence</span>
         </span>
       </div>
-      <div class="hero-copy">
-        <h1 class="headline">
-          Darwin is a <span class="underline">general purpose</span> robot brain
-          <span class="headline-accent">that learns through Network Effects</span>
-        </h1>
-        <div class="body-copy">
-          <p>Variable jobs and environments break Deployments.</p>
-          <p>Darwin learns from reality in real-time and shares its learnings with the fleet.</p>
+      <div class="hero-row">
+        <div class="hero-copy">
+          <h1 class="headline">
+            Darwin is a <span class="underline">general purpose</span> robot brain
+            <span class="headline-accent">that learns through Network Effects</span>
+          </h1>
+          <div class="body-copy">
+            <p>Variable jobs and environments break Deployments.</p>
+            <p>Darwin learns from reality in real-time and shares its learnings with the fleet.</p>
+          </div>
+          <p class="footnote">From the team that shipped 6D.ai into 10M+ real world devices.</p>
         </div>
-        <p class="footnote">From the team that shipped 6D.ai into 10M+ real world devices.</p>
+        <img
+          class="hero-illustration"
+          src="/images/darwin-tennis-illustration.png"
+          alt="Sketch of the Darwin robot improving its tennis swing, labeled second try: better"
+          width="420"
+          height="309"
+        />
       </div>
     </main>
   </body>
@@ -79,9 +88,24 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 28px;
+    gap: 36px;
     padding: 24px;
     text-align: center;
+  }
+  .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    max-width: 1200px;
+    width: 100%;
+    text-align: left;
+  }
+  .hero-illustration {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
   }
   .brand {
     display: flex;
@@ -104,7 +128,8 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
     color: #2058f0;
   }
   .hero-copy {
-    max-width: 760px;
+    flex: 1 1 560px;
+    max-width: 640px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -145,6 +170,22 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
     font-weight: 400;
     color: var(--color-text-muted);
     line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .hero-row {
+      flex-direction: column;
+      gap: 32px;
+      text-align: center;
+    }
+    .hero-copy {
+      max-width: 640px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-illustration {
+      max-width: 300px;
+      order: -1;
+    }
   }
   @media (max-width: 480px) {
     .brand img {
