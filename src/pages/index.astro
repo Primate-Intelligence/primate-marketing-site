@@ -5,10 +5,13 @@
 // 2026-10-30 (Matt: "1 is great, go with that"). Original homepage content
 // lives in git history (this file, prior commits) — revert is a one-line
 // `git revert` of the commit that introduced this page.
+// 2026-12-09 (Matt, #engineering-jeff): swapped tagline for pitch-deck title
+// slide copy; dropped the demo-videos link line; colors stay on the
+// standard light/day design tokens below (no literal deck colors copied).
 import '../styles/tokens.css';
 
 const title = 'Primate Intelligence';
-const description = 'Natural Intelligence for Robots — learners, not snapshots.';
+const description = 'Darwin is a general purpose robot brain that learns through Network Effects.';
 const site = Astro.site ?? new URL('https://primateintelligence.ai');
 const canonical = new URL('/', site).href;
 const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
@@ -45,7 +48,17 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
           <span class="brand-intelligence">Intelligence</span>
         </span>
       </div>
-      <p class="tagline">Natural Intelligence for Robots — learners, not snapshots.</p>
+      <div class="hero-copy">
+        <h1 class="headline">
+          Darwin is a <span class="underline">general purpose</span> robot brain
+          <span class="headline-accent">that learns through Network Effects</span>
+        </h1>
+        <div class="body-copy">
+          <p>Variable jobs and environments break Deployments.</p>
+          <p>Darwin learns from reality in real-time and shares its learnings with the fleet.</p>
+        </div>
+        <p class="footnote">From the team that shipped 6D.ai into 10M+ real world devices.</p>
+      </div>
     </main>
   </body>
 </html>
@@ -90,20 +103,58 @@ const ogImageAbs = new URL('/Darwin_v3_vinyl_transparent.png', site).href;
   .brand-intelligence {
     color: #2058f0;
   }
-  .tagline {
-    max-width: 640px;
-    font-size: var(--fs-title-1);
-    font-weight: 400;
-    color: var(--color-text-primary);
+  .hero-copy {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .headline {
     margin: 0;
+    font-size: var(--fs-h1);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+  .headline .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--color-signal);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  .headline-accent {
+    display: block;
+    color: var(--color-signal);
+  }
+  .body-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .body-copy p {
+    margin: 0;
+    font-size: var(--fs-title-1);
+    font-weight: 600;
+    color: var(--color-text-primary);
     line-height: 1.4;
+  }
+  .footnote {
+    margin: 8px 0 0;
+    font-size: var(--fs-body-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+    line-height: 1.5;
   }
   @media (max-width: 480px) {
     .brand img {
       width: 44px;
       height: 44px;
     }
-    .tagline {
+    .headline {
+      font-size: var(--fs-h2);
+    }
+    .body-copy p {
       font-size: var(--fs-title-2);
     }
   }
